@@ -25,6 +25,6 @@ model Movie {
   title  String
   genres String[]
   imdb   ImdbRating?
-
+  poster String?
   @@map("movies")
 }
