@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 const PAGE_SIZE = 20;
 
@@ -17,7 +18,7 @@ export default function MovieTable() {
   const [loadedPage, setLoadedPage] = useState(-1);
 
   const loading = page !== loadedPage;
-  console.log("movies")
+  console.log("movies");
 
   useEffect(() => {
     let cancelled = false;
@@ -38,10 +39,10 @@ export default function MovieTable() {
         if (!cancelled) setLoadedPage(page);
       });
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [page]);
-
-
 
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
@@ -49,14 +50,20 @@ export default function MovieTable() {
     <div style={{ fontFamily: "sans-serif", padding: "1.5rem" }}>
       <h1 style={{ marginBottom: "1rem" }}>Movies</h1>
 
-
-
-      <p style={{ fontSize: "0.875rem", color: "#666", marginBottom: "0.75rem" }}>
+      <p
+        style={{ fontSize: "0.875rem", color: "#666", marginBottom: "0.75rem" }}
+      >
         {loading ? "Loading..." : `${total.toLocaleString()} movies found`}
       </p>
 
       <div style={{ overflowX: "auto" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.875rem" }}>
+        <table
+          style={{
+            width: "100%",
+            borderCollapse: "collapse",
+            fontSize: "0.875rem",
+          }}
+        >
           <thead>
             <tr style={{ background: "#f3f4f6", textAlign: "left" }}>
               <th style={th}>Title</th>
@@ -67,23 +74,44 @@ export default function MovieTable() {
           <tbody>
             {movies.map((movie) => (
               <tr key={movie.id} style={{ borderBottom: "1px solid #e5e7eb" }}>
-                <td style={td}>{movie.title}</td>
+                <Link href={{ pathname: `/movies/${movie.id}` }}>
+                  <td className="hover:underline" style={td}>
+                    {movie.title}
+                  </td>
+                </Link>
                 <td style={td}>{movie.genres?.join(", ") || "—"}</td>
                 <td style={td}>
                   {movie.imdb?.rating != null ? (
-                    <span style={{
-                      fontWeight: 600,
-                      color: movie.imdb.rating >= 7 ? "#16a34a" : movie.imdb.rating >= 5 ? "#d97706" : "#dc2626",
-                    }}>
+                    <span
+                      style={{
+                        fontWeight: 600,
+                        color:
+                          movie.imdb.rating >= 7
+                            ? "#16a34a"
+                            : movie.imdb.rating >= 5
+                              ? "#d97706"
+                              : "#dc2626",
+                      }}
+                    >
                       {movie.imdb.rating.toFixed(1)}
                     </span>
-                  ) : "—"}
+                  ) : (
+                    "—"
+                  )}
                 </td>
               </tr>
             ))}
             {!loading && movies.length === 0 && (
               <tr>
-                <td colSpan={4} style={{ ...td, textAlign: "center", color: "#9ca3af", padding: "2rem" }}>
+                <td
+                  colSpan={4}
+                  style={{
+                    ...td,
+                    textAlign: "center",
+                    color: "#9ca3af",
+                    padding: "2rem",
+                  }}
+                >
                   No movies match the current filters.
                 </td>
               </tr>
@@ -91,12 +119,9 @@ export default function MovieTable() {
           </tbody>
         </table>
       </div>
-
-
     </div>
   );
 }
-
 const th: React.CSSProperties = {
   padding: "10px 14px",
   fontWeight: 600,
